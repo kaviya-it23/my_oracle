@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Event Based Registration Form</title>
+
+<style>
+    body {
+        font-family: Arial;
+        padding: 20px;
+        background: #f4f4f4;
+    }
+    form {
+        background: white;
+        padding: 20px;
+        width: 350px;
+        border-radius: 5px;
+    }
+    input, select {
+        padding: 8px;
+        margin: 8px 0;
+        width: 100%;
+    }
+    button {
+        padding: 10px;
+        margin-top: 10px;
+        width: 100%;
+        cursor: pointer;
+    }
+    #eventBox {
+        width: 350px;
+        height: 100px;
+        background: lightgray;
+        text-align: center;
+        line-height: 100px;
+        margin-top: 20px;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+</style>
+</head>
+
+<body>
+
+<h2>Event Based Registration Form</h2>
+
+<form onsubmit="submitEvent(event)">
+
+    <!-- Mouse Event -->
+    <input type="text" placeholder="Full Name"
+           onmouseover="mouseOverEvent()"
+           onmouseout="mouseOutEvent()">
+
+    <!-- Keyboard Events -->
+    <input type="email" placeholder="Email"
+           onkeydown="keyDownEvent()"
+           onkeyup="keyUpEvent()">
+
+    <input type="password" placeholder="Password"
+           onkeydown="keyDownEvent()"
+           onkeyup="keyUpEvent()">
+
+    <!-- Click Event -->
+    <select onclick="clickEvent()">
+        <option>Select Course</option>
+        <option>B.Sc IT</option>
+        <option>BCA</option>
+        <option>B.Com</option>
+    </select>
+
+    <!-- Double Click Event -->
+    <button type="button" ondblclick="doubleClickEvent()">
+        Double Click Me
+    </button>
+
+    <!-- Submit -->
+    <button type="submit">Register</button>
+
+</form>
+
+<!-- Event Output Box -->
+<div id="eventBox">Event Output</div>
+
+<script>
+    const box = document.getElementById("eventBox");
+
+    // Mouse Events
+    function mouseOverEvent() {
+        box.style.background = "orange";
+        box.style.color = "black";
+        box.innerText = "Mouse Over Event";
+    }
+
+    function mouseOutEvent() {
+        box.style.background = "yellow";
+        box.style.color = "black";
+        box.innerText = "Mouse Out Event";
+    }
+
+    // Click Events
+    function clickEvent() {
+        box.style.background = "red";
+        box.style.color = "white";
+        box.innerText = "Click Event";
+    }
+
+    function doubleClickEvent() {
+        box.style.background = "black";
+        box.style.color = "white";
+        box.innerText = "Double Click Event";
+    }
+
+    // Keyboard Events
+    function keyDownEvent() {
+        box.style.background = "lightblue";
+        box.style.color = "black";
+        box.innerText = "Key Down Event";
+    }
+
+    function keyUpEvent() {
+        box.style.background = "blue";
+        box.style.color = "white";
+        box.innerText = "Key Up Event";
+    }
+
+    // Form Submit Event
+    function submitEvent(event) {
+        event.preventDefault();
+        box.style.background = "green";
+        box.style.color = "white";
+        box.innerText = "Registration Successful";
+    }
+
+    // Window Events
+    window.onresize = function () {
+        box.style.background = "purple";
+        box.style.color = "white";
+        box.innerText = "Window Resize Event";
+    }
+
+    window.onscroll = function () {
+        box.style.background = "brown";
+        box.style.color = "white";
+        box.innerText = "Window Scroll Event";
+    }
+</script>
+
+</body>
+</html>
